@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="cyber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>VOANH AI — Plateforme Intelligence Artificielle</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VOANH DESIGN SYSTEM — CYBER CORE
+═══════════════════════════════════════════ */
+:root {
+  --void: #020509; --deep: #050d18; --hull: #091525;
+  --plate: #0d1e33; --grid: #122540; --wire: #1a3455;
+  --cyan: #00e5ff; --cyan-dim: rgba(0,229,255,0.15);
+  --cyan-glow: rgba(0,229,255,0.35);
+  --neon: #00ff9d; --neon-dim: rgba(0,255,157,0.12);
+  --plasma: #ff6b35; --plasma-dim: rgba(255,107,53,0.15);
+  --violet: #7c3aed; --violet-dim: rgba(124,58,237,0.2);
+  --gold: #f59e0b; --danger: #ff3366; --success: #00ff9d;
+  --text: #b8d4f0; --text-bright: #e8f4ff; --text-dim: #4a6b8a;
+  --font-display: 'Orbitron', monospace;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-body: 'Exo 2', sans-serif;
+  --r: 6px; --r-lg: 12px;
+  --border: 1px solid var(--wire);
+  --border-cyan: 1px solid rgba(0,229,255,0.3);
+  --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  --scanline: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.015) 2px, rgba(0,229,255,0.015) 4px);
+  --hud-border: 1px solid rgba(0,229,255,0.2);
+  --log-w: 260px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:var(--void);}
+::-webkit-scrollbar-thumb{background:var(--wire);border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--cyan);}
+html,body{height:100%;overflow:hidden;}
+body{
+  font-family:var(--font-body);background:var(--void);color:var(--text);
+  display:flex;flex-direction:column;
+  background-image:var(--scanline),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0,229,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 90% 80%, rgba(124,58,237,0.04) 0%, transparent 50%);
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;
+}
+
+/* ═══ HEADER ═══ */
+#voanh-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,13,24,0.95);border-bottom:var(--hud-border);
+  backdrop-filter:blur(20px);padding:0 16px;height:56px;
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+  box-shadow:0 1px 0 rgba(0,229,255,0.1),0 4px 30px rgba(0,0,0,0.5);
+}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;}
+.brand-logo svg{width:32px;height:32px;filter:drop-shadow(0 0 6px rgba(0,229,255,0.8));}
+.brand-name{font-family:var(--font-display);font-size:18px;font-weight:900;letter-spacing:5px;color:var(--text-bright);text-shadow:0 0 20px rgba(0,229,255,0.5);}
+.brand-sub{font-family:var(--font-mono);font-size:8px;color:var(--cyan);letter-spacing:3px;opacity:0.7;}
+.header-mid{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:nowrap;overflow:hidden;min-width:0;}
+.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.hud-select{
+  background:var(--hull);border:var(--hud-border);color:var(--text);
+  font-family:var(--font-mono);font-size:11px;padding:5px 8px;
+  border-radius:var(--r);cursor:pointer;transition:var(--transition);
+  appearance:none;-webkit-appearance:none;outline:none;min-width:0;
+}
+.hud-select:hover,.hud-select:focus{border-color:var(--cyan);color:var(--text-bright);}
+.hud-btn{
+  background:var(--hull);border:var(--hud-border);color:var(--text);
+  font-family:var(--font-mono);font-size:11px;padding:5px 10px;
+  border-radius:var(--r);cursor:pointer;transition:var(--transition);
+  white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex-shrink:0;
+}
+.hud-btn:hover{background:var(--plate);border-color:rgba(0,229,255,0.5);color:var(--cyan);box-shadow:0 0 10px var(--cyan-dim);}
+.hud-btn.primary{background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(0,255,157,0.08));border-color:rgba(0,229,255,0.5);color:var(--cyan);}
+.hud-btn.primary:hover{background:linear-gradient(135deg,rgba(0,229,255,0.25),rgba(0,255,157,0.15));box-shadow:0 0 15px var(--cyan-glow);}
+.hud-btn.danger{border-color:rgba(255,51,102,0.4);color:var(--danger);}
+.hud-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.status-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--font-mono);font-size:10px;padding:4px 8px;
+  border-radius:20px;background:var(--hull);border:var(--hud-border);
+  color:var(--text-dim);white-space:nowrap;flex-shrink:0;
+}
+.status-pill.active{border-color:rgba(0,255,157,0.4);color:var(--neon);background:var(--neon-dim);}
+.status-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+.status-pill.active .status-dot{animation:pulse-dot 1.5s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 4px currentColor;}50%{opacity:0.4;box-shadow:none;}}
+
+/* ═══ MAIN LAYOUT — 3 colonnes ═══ */
+#main-layout{display:flex;flex:1;min-height:0;position:relative;z-index:1;}
+
+/* ═══ LOG PANEL (gauche) ═══ */
+#log-panel{
+  width:var(--log-w);flex-shrink:0;
+  background:rgba(5,13,24,0.9);border-right:var(--hud-border);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:width 0.25s ease;
+}
+#log-panel.collapsed{width:36px;}
+#log-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 10px;border-bottom:var(--border);flex-shrink:0;
+}
+#log-title{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:2px;color:var(--cyan);white-space:nowrap;overflow:hidden;}
+#log-panel.collapsed #log-title{display:none;}
+#log-toggle{
+  background:transparent;border:none;color:var(--cyan);
+  cursor:pointer;font-size:12px;padding:2px;flex-shrink:0;
+}
+#log-filter{
+  display:flex;gap:4px;padding:6px 8px;border-bottom:var(--border);flex-shrink:0;flex-wrap:wrap;
+}
+#log-panel.collapsed #log-filter{display:none;}
+.log-filter-btn{
+  font-family:var(--font-mono);font-size:9px;padding:2px 6px;
+  border-radius:3px;background:transparent;border:1px solid var(--wire);
+  color:var(--text-dim);cursor:pointer;transition:var(--transition);
+}
+.log-filter-btn.active{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim);}
+#log-list{flex:1;overflow-y:auto;padding:6px 0;}
+#log-panel.collapsed #log-list{display:none;}
+.log-entry{
+  padding:4px 10px;font-family:var(--font-mono);font-size:10px;
+  line-height:1.5;border-bottom:1px solid rgba(18,37,64,0.5);
+  animation:logIn 0.2s ease;
+}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
+.log-entry .log-time{color:var(--text-dim);margin-right:6px;font-size:9px;}
+.log-entry.log-think{color:#a78bfa;}
+.log-entry.log-route{color:var(--cyan);}
+.log-entry.log-action{color:var(--plasma);}
+.log-entry.log-eval{color:var(--gold);}
+.log-entry.log-ok{color:var(--neon);}
+.log-entry.log-err{color:var(--danger);}
+.log-entry.log-info{color:var(--text);}
+#log-clear{
+  padding:6px 10px;border-top:var(--border);flex-shrink:0;
+  font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
+  background:transparent;border-color-top:var(--wire);cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+}
+#log-panel.collapsed #log-clear{display:none;}
+#log-clear:hover{color:var(--danger);}
+
+/* ═══ CHAT AREA (centre) ═══ */
+#chat-zone{flex:1;display:flex;flex-direction:column;min-width:0;}
+#chat-container{
+  flex:1;overflow-y:auto;padding:20px 24px;
+  display:flex;flex-direction:column;gap:14px;min-height:0;
+}
+.message{
+  max-width:80%;padding:12px 16px;border-radius:var(--r-lg);
+  line-height:1.65;position:relative;
+  animation:msgIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.message.user{
+  align-self:flex-end;
+  background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(0,255,157,0.06));
+  border:var(--border-cyan);border-bottom-right-radius:3px;
+  color:var(--text-bright);box-shadow:0 4px 20px rgba(0,229,255,0.1);
+}
+.message.assistant{
+  align-self:flex-start;background:var(--hull);border:var(--border);
+  border-bottom-left-radius:3px;border-left:2px solid rgba(0,229,255,0.3);
+}
+.message.assistant.routed{border-left-color:var(--plasma);}
+.message.system-info{
+  align-self:center;max-width:92%;background:transparent;
+  border:1px dashed var(--wire);font-family:var(--font-mono);
+  font-size:10px;color:var(--text-dim);text-align:center;
+  padding:6px 12px;border-radius:20px;
+}
+.msg-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:5px;display:flex;align-items:center;gap:6px;}
+.msg-agent-badge{font-size:9px;background:var(--plasma-dim);border:1px solid rgba(255,107,53,0.4);color:var(--plasma);padding:1px 5px;border-radius:3px;letter-spacing:1px;}
+.message-content{white-space:pre-wrap;word-wrap:break-word;font-size:14px;}
+.msg-meta{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);margin-top:7px;padding-top:7px;border-top:1px solid var(--wire);display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.eval-badge{font-size:9px;padding:1px 6px;border-radius:3px;}
+.eval-ok{background:var(--neon-dim);border:1px solid rgba(0,255,157,0.3);color:var(--neon);}
+.eval-warn{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:var(--gold);}
+.eval-retry{background:var(--violet-dim);border:1px solid rgba(124,58,237,0.4);color:#a78bfa;}
+.msg-actions{display:none;gap:4px;margin-top:5px;flex-wrap:wrap;}
+.message:hover .msg-actions{display:flex;}
+.msg-action-btn{background:transparent;border:1px solid var(--wire);color:var(--text-dim);font-family:var(--font-mono);font-size:9px;padding:2px 6px;border-radius:3px;cursor:pointer;transition:var(--transition);}
+.msg-action-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* Permission card inside chat */
+.perm-card{
+  align-self:flex-start;max-width:80%;
+  background:var(--plate);border:1px solid rgba(255,107,53,0.4);
+  border-radius:var(--r-lg);border-left:3px solid var(--plasma);
+  padding:14px 16px;animation:msgIn 0.3s ease;
+}
+.perm-card-title{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--plasma);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.perm-card-body{font-size:13px;color:var(--text);margin-bottom:10px;line-height:1.6;}
+.perm-card-path{font-family:var(--font-mono);font-size:11px;background:var(--void);border:var(--border);padding:6px 10px;border-radius:var(--r);color:var(--cyan);margin-bottom:10px;}
+.perm-card-btns{display:flex;gap:8px;}
+.perm-btn{font-family:var(--font-mono);font-size:11px;padding:7px 14px;border-radius:var(--r);cursor:pointer;transition:var(--transition);border:1px solid;}
+.perm-btn.allow{background:var(--neon-dim);border-color:rgba(0,255,157,0.4);color:var(--neon);}
+.perm-btn.allow:hover{background:rgba(0,255,157,0.2);}
+.perm-btn.deny{background:rgba(255,51,102,0.08);border-color:rgba(255,51,102,0.3);color:var(--danger);}
+.perm-btn.deny:hover{background:rgba(255,51,102,0.15);}
+.perm-btn.details{background:transparent;border-color:var(--wire);color:var(--text-dim);}
+.perm-btn.details:hover{color:var(--cyan);}
+
+/* Typing */
+.typing-indicator{
+  align-self:flex-start;background:var(--hull);border:var(--border);
+  border-left:2px solid rgba(0,229,255,0.3);
+  padding:12px 16px;border-radius:var(--r-lg);border-bottom-left-radius:3px;
+  display:flex;align-items:center;gap:5px;
+}
+.typing-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);animation:typingBounce 1.2s infinite;}
+.typing-dot:nth-child(2){animation-delay:0.2s;}
+.typing-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes typingBounce{0%,80%,100%{transform:translateY(0);opacity:0.4;}40%{transform:translateY(-5px);opacity:1;}}
+
+/* Welcome */
+.welcome-banner{align-self:center;text-align:center;padding:40px 20px;max-width:480px;}
+.welcome-banner .wv-logo{font-family:var(--font-display);font-size:52px;font-weight:900;letter-spacing:12px;color:var(--text-bright);text-shadow:0 0 30px rgba(0,229,255,0.4);margin-bottom:6px;}
+.welcome-banner .wv-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:4px;color:var(--cyan);opacity:0.7;margin-bottom:16px;}
+.welcome-banner p{font-size:13px;color:var(--text-dim);line-height:1.7;}
+
+/* ═══ INPUT ═══ */
+#input-area{
+  background:rgba(5,13,24,0.95);border-top:var(--hud-border);
+  padding:10px 14px;display:flex;gap:8px;align-items:flex-end;
+  flex-shrink:0;backdrop-filter:blur(20px);
+}
+#user-input{
+  flex:1;background:var(--hull);border:var(--hud-border);
+  color:var(--text-bright);font-family:var(--font-body);font-size:14px;
+  padding:10px 14px;border-radius:var(--r-lg);resize:none;
+  min-height:44px;max-height:140px;line-height:1.5;
+  transition:var(--transition);outline:none;
+}
+#user-input::placeholder{color:var(--text-dim);}
+#user-input:focus{border-color:rgba(0,229,255,0.5);box-shadow:0 0 15px var(--cyan-dim);}
+#send-btn{
+  background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(0,255,157,0.1));
+  border:var(--border-cyan);color:var(--cyan);font-family:var(--font-display);
+  font-size:12px;font-weight:700;padding:10px 18px;border-radius:var(--r-lg);
+  cursor:pointer;transition:var(--transition);white-space:nowrap;letter-spacing:1px;
+  flex-shrink:0;align-self:flex-end;
+}
+#send-btn:hover:not(:disabled){background:linear-gradient(135deg,rgba(0,229,255,0.3),rgba(0,255,157,0.2));box-shadow:0 0 20px var(--cyan-glow);transform:translateY(-1px);}
+#send-btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* ═══ ARCHIVES PANEL (droite) ═══ */
+#right-panel{
+  width:260px;flex-shrink:0;background:rgba(5,13,24,0.9);
+  border-left:var(--hud-border);display:flex;flex-direction:column;
+  overflow:hidden;transition:width 0.25s ease;
+}
+#right-panel.collapsed{width:0;border-left:none;}
+.right-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;border-bottom:var(--border);flex-shrink:0;
+}
+.right-header h3{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:2px;color:var(--cyan);}
+.panel-search{padding:7px 10px;border-bottom:var(--border);flex-shrink:0;}
+.panel-search input{
+  width:100%;background:var(--hull);border:var(--hud-border);color:var(--text);
+  font-family:var(--font-mono);font-size:11px;padding:5px 8px;border-radius:var(--r);outline:none;
+}
+.panel-search input:focus{border-color:var(--cyan);}
+.archives-list{flex:1;overflow-y:auto;}
+.archive-item{
+  padding:8px 12px;cursor:pointer;transition:var(--transition);
+  border-bottom:1px solid var(--grid);display:flex;align-items:flex-start;gap:6px;
+}
+.archive-item:hover{background:var(--hull);}
+.archive-item.active-chat{border-left:2px solid var(--cyan);background:var(--cyan-dim);}
+.archive-item-title{font-family:var(--font-mono);font-size:11px;color:var(--text-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;}
+.archive-item-meta{font-family:var(--font-mono);font-size:9px;color:var(--text-dim);display:flex;gap:6px;}
+.archive-del{background:transparent;border:none;color:var(--text-dim);cursor:pointer;font-size:10px;padding:2px;margin-left:auto;flex-shrink:0;}
+.archive-del:hover{color:var(--danger);}
+.archive-empty{padding:20px;text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);}
+
+/* ═══ FLOATING BUTTONS ═══ */
+.fab{
+  position:fixed;z-index:200;width:38px;height:38px;border-radius:50%;
+  background:var(--hull);border:var(--hud-border);color:var(--cyan);
+  font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 15px var(--cyan-dim);transition:var(--transition);
+}
+.fab:hover{box-shadow:0 0 25px var(--cyan-glow);border-color:var(--cyan);}
+#scroll-bottom{right:74px;bottom:70px;}
+#voice-btn{width:40px;height:40px;border-radius:var(--r-lg);position:static;box-shadow:none;align-self:flex-end;flex-shrink:0;}
+#voice-btn.recording{border-color:var(--danger);color:var(--danger);animation:pulse-border 1s infinite;}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(255,51,102,0.4);}50%{box-shadow:0 0 0 6px rgba(255,51,102,0);}}
+#file-btn{width:40px;height:40px;border-radius:var(--r-lg);position:static;box-shadow:none;align-self:flex-end;flex-shrink:0;}
+
+/* ═══ MODALS ═══ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(2,5,9,0.85);
+  display:none;justify-content:center;align-items:center;
+  z-index:1000;padding:16px;backdrop-filter:blur(8px);
+}
+.modal-overlay.active{display:flex;animation:overlayIn 0.2s ease;}
+@keyframes overlayIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{
+  background:var(--deep);border:var(--hud-border);border-radius:var(--r-lg);
+  width:100%;max-width:640px;max-height:90dvh;overflow-y:auto;
+  box-shadow:0 0 60px rgba(0,0,0,0.8),0 0 30px var(--cyan-dim);
+  animation:modalIn 0.25s cubic-bezier(0.34,1.56,0.64,1);position:relative;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.94) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-header{
+  padding:18px 22px 14px;border-bottom:var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:var(--deep);z-index:10;
+}
+.modal-title{font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:3px;color:var(--cyan);display:flex;align-items:center;gap:8px;}
+.modal-close{background:transparent;border:1px solid var(--wire);color:var(--text-dim);width:26px;height:26px;border-radius:var(--r);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--transition);}
+.modal-close:hover{border-color:var(--danger);color:var(--danger);}
+.modal-body{padding:18px 22px 22px;}
+.field-group{margin-bottom:16px;}
+.field-label{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:7px;opacity:0.8;}
+.field-input,.field-textarea,.field-select{
+  width:100%;background:var(--hull);border:var(--hud-border);
+  color:var(--text-bright);font-family:var(--font-body);font-size:13px;
+  padding:10px 12px;border-radius:var(--r);outline:none;transition:var(--transition);appearance:none;
+}
+.field-input:focus,.field-textarea:focus,.field-select:focus{border-color:var(--cyan);box-shadow:0 0 12px var(--cyan-dim);}
+.field-input::placeholder,.field-textarea::placeholder{color:var(--text-dim);}
+.field-textarea{resize:vertical;min-height:72px;line-height:1.6;}
+.field-hint{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);margin-top:4px;}
+.info-block{background:var(--hull);border:var(--border);border-left:2px solid var(--cyan);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:1.7;}
+.info-block strong{color:var(--cyan);}
+.section-title{font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;padding:12px 0 8px;border-top:1px dashed var(--grid);margin-top:12px;}
+.btn-row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:var(--border);}
+.btn-primary{background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(0,255,157,0.1));border:var(--border-cyan);color:var(--cyan);font-family:var(--font-display);font-size:11px;font-weight:700;padding:9px 18px;border-radius:var(--r);cursor:pointer;transition:var(--transition);letter-spacing:2px;text-transform:uppercase;}
+.btn-primary:hover{background:linear-gradient(135deg,rgba(0,229,255,0.3),rgba(0,255,157,0.2));box-shadow:0 0 20px var(--cyan-glow);}
+.btn-ghost{background:transparent;border:1px solid var(--wire);color:var(--text-dim);font-family:var(--font-mono);font-size:11px;padding:9px 14px;border-radius:var(--r);cursor:pointer;transition:var(--transition);}
+.btn-ghost:hover{border-color:var(--text-dim);color:var(--text);}
+.agent-card{
+  background:var(--hull);border:var(--border);border-radius:var(--r);
+  padding:10px 12px;margin-bottom:7px;cursor:pointer;transition:var(--transition);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.agent-card:hover{border-color:rgba(0,229,255,0.4);background:var(--plate);}
+.agent-card.active-agent{border-color:var(--plasma);background:var(--plasma-dim);}
+.agent-card-name{font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-bright);margin-bottom:2px;}
+.agent-card-desc{font-size:11px;color:var(--text-dim);line-height:1.4;}
+.agent-card-badge{font-family:var(--font-mono);font-size:9px;padding:2px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+.spin-ring{display:inline-block;width:12px;height:12px;border:2px solid rgba(0,229,255,0.2);border-top-color:var(--cyan);border-radius:50%;animation:spin 0.6s linear infinite;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Toast */
+#toast-container{position:fixed;bottom:18px;right:18px;z-index:3000;display:flex;flex-direction:column;gap:7px;}
+.toast{background:var(--deep);border:var(--hud-border);color:var(--text);padding:10px 14px;border-radius:var(--r);box-shadow:0 8px 30px rgba(0,0,0,0.5);font-family:var(--font-mono);font-size:12px;display:flex;align-items:center;gap:7px;animation:toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);max-width:320px;}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px) scale(0.9);}to{opacity:1;transform:translateX(0) scale(1);}}
+.toast.success{border-left:2px solid var(--neon);}
+.toast.error{border-left:2px solid var(--danger);}
+.toast.info{border-left:2px solid var(--cyan);}
+
+/* Context meter */
+.ctx-meter{display:flex;align-items:center;gap:5px;padding:4px 7px;background:var(--hull);border:var(--hud-border);border-radius:var(--r);font-family:var(--font-mono);font-size:9px;color:var(--text-dim);flex-shrink:0;}
+.ctx-track{width:36px;height:4px;background:var(--wire);border-radius:2px;overflow:hidden;}
+.ctx-fill{height:100%;background:var(--cyan);border-radius:2px;transition:width 0.3s;}
+.ctx-fill.warn{background:var(--gold);}
+.ctx-fill.danger{background:var(--danger);}
+
+/* Server status indicator */
+#server-status{display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;padding:4px 8px;border-radius:var(--r);background:var(--hull);border:var(--hud-border);color:var(--text-dim);white-space:nowrap;flex-shrink:0;}
+#server-status.connected{border-color:rgba(0,255,157,0.4);color:var(--neon);}
+#server-status.disconnected{border-color:rgba(255,51,102,0.3);color:var(--danger);}
+
+/* Theme */
+[data-theme="light"]{
+  --void:#f2f6fb;--deep:#e8edf5;--hull:#ffffff;--plate:#f5f8fc;
+  --grid:#dde5ef;--wire:#c8d5e5;--text:#2d4a6b;--text-bright:#0d1f35;
+  --text-dim:#7a9ab8;--cyan:#0070a8;--cyan-dim:rgba(0,112,168,0.1);
+  --cyan-glow:rgba(0,112,168,0.25);--neon:#00875a;--neon-dim:rgba(0,135,90,0.1);
+}
+[data-theme="light"] body{background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,112,168,0.05) 0%,transparent 60%);}
+[data-theme="light"] body::before{display:none;}
+[data-theme="midnight"]{
+  --void:#09090f;--deep:#0d0d18;--hull:#131320;--plate:#181828;
+  --grid:#1e1e32;--wire:#252540;--cyan:#9b8fff;
+  --cyan-dim:rgba(155,143,255,0.12);--cyan-glow:rgba(155,143,255,0.3);
+  --neon:#ff8aff;--neon-dim:rgba(255,138,255,0.1);
+}
+
+/* Mobile burger */
+#burger-btn{display:none;background:var(--hull);border:var(--hud-border);color:var(--cyan);font-size:16px;width:36px;height:36px;border-radius:var(--r);cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;}
+#mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(5,13,24,0.98);border-bottom:var(--hud-border);backdrop-filter:blur(20px);z-index:99;padding:12px;flex-direction:column;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,0.6);}
+#mobile-menu.open{display:flex;}
+.mob-row{display:flex;gap:7px;align-items:center;}
+.mob-row .hud-select,.mob-row .hud-btn{flex:1;min-width:0;font-size:11px;text-align:center;}
+
+@media(max-width:768px){
+  #log-panel{display:none;}
+  #right-panel{display:none;}
+  #voanh-header .header-mid{display:none;}
+  #voanh-header .header-right{display:none;}
+  #burger-btn{display:flex;}
+  #chat-container{padding:12px;}
+  .message{max-width:95%;}
+}
+
+/* Wizard */
+#wizard-overlay{position:fixed;inset:0;background:rgba(2,5,9,0.97);display:none;justify-content:center;align-items:center;z-index:2000;padding:20px;backdrop-filter:blur(10px);}
+#wizard-overlay.active{display:flex;}
+.wiz-box{background:var(--deep);border:var(--hud-border);border-radius:var(--r-lg);width:100%;max-width:600px;max-height:92dvh;overflow-y:auto;box-shadow:0 0 80px rgba(0,0,0,0.9),0 0 40px var(--cyan-dim);animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+.wiz-step{display:none;padding:28px 26px;}
+.wiz-step.active{display:block;}
+.wiz-logo-text{font-family:var(--font-display);font-size:38px;font-weight:900;letter-spacing:10px;color:var(--text-bright);text-shadow:0 0 40px rgba(0,229,255,0.5);text-align:center;margin-bottom:4px;}
+.wiz-logo-sub{font-family:var(--font-mono);font-size:9px;letter-spacing:4px;color:var(--cyan);opacity:0.7;text-align:center;margin-bottom:20px;}
+.wiz-progress{display:flex;justify-content:center;gap:7px;margin-bottom:22px;}
+.wiz-dot{width:7px;height:7px;border-radius:50%;background:var(--wire);transition:var(--transition);}
+.wiz-dot.active{background:var(--cyan);box-shadow:0 0 8px var(--cyan-glow);}
+.wiz-dot.done{background:var(--neon);}
+.wiz-title{font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:2px;color:var(--cyan);margin-bottom:6px;text-align:center;}
+.wiz-sub{font-size:13px;color:var(--text-dim);text-align:center;margin-bottom:24px;line-height:1.6;}
+.agent-gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:280px;overflow-y:auto;margin:14px 0;}
+.agent-gen-card{background:var(--hull);border:var(--border);border-radius:var(--r);padding:9px 11px;font-size:11px;animation:msgIn 0.3s ease;}
+.agent-gen-card-name{font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-bottom:3px;font-weight:600;}
+.agent-gen-card-desc{font-size:11px;color:var(--text-dim);line-height:1.4;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="voanh-header">
+  <div class="brand">
+    <div class="brand-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="18,2 34,12 34,24 18,34 2,24 2,12" stroke="#00e5ff" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <polygon points="18,7 29,13 29,23 18,29 7,23 7,13" stroke="#00e5ff" stroke-width="1" fill="none" opacity="0.3"/>
+        <circle cx="18" cy="18" r="4" fill="#00e5ff" opacity="0.9"/>
+        <line x1="18" y1="2" x2="18" y2="7" stroke="#00e5ff" stroke-width="1"/>
+        <line x1="18" y1="29" x2="18" y2="34" stroke="#00e5ff" stroke-width="1"/>
+        <line x1="2" y1="12" x2="7" y2="13" stroke="#00e5ff" stroke-width="1"/>
+        <line x1="34" y1="12" x2="29" y2="13" stroke="#00e5ff" stroke-width="1"/>
+      </svg>
+    </div>
+    <div><div class="brand-name" id="brand-name">VOANH</div><div class="brand-sub">PERSONAL AI PLATFORM v4.0</div></div>
+  </div>
+
+  <div class="header-mid">
+    <select class="hud-select" id="model-select" style="max-width:200px;"></select>
+    <select class="hud-select" id="agent-select" style="max-width:160px;"><option value="">▸ AUTO-ROUTING</option></select>
+    <button class="hud-btn" id="btn-new">+ NEW</button>
+    <button class="hud-btn" id="btn-clear">⌫ CLEAR</button>
+    <div class="ctx-meter" id="ctx-meter"><div class="ctx-track"><div class="ctx-fill" id="ctx-bar" style="width:0%"></div></div><span id="ctx-label">0%</span></div>
+    <div id="server-status" class="disconnected">⬡ LOCAL: OFF</div>
+  </div>
+
+  <div class="header-right">
+    <span class="status-pill" id="api-status"><span class="status-dot"></span>OFFLINE</span>
+    <select class="hud-select" id="theme-select">
+      <option value="cyber">◈ CYBER</option>
+      <option value="midnight">◈ MIDNIGHT</option>
+      <option value="light">◈ LIGHT</option>
+    </select>
+    <button class="hud-btn primary" id="btn-api">⬡ API KEY</button>
+    <button class="hud-btn" id="btn-agents">⚙ AGENTS</button>
+    <button class="hud-btn" id="btn-right-panel">⬡ ARCHIVES</button>
+  </div>
+
+  <button id="burger-btn">☰</button>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <div class="mob-row">
+    <span class="status-pill" id="api-status-mob"><span class="status-dot"></span>OFFLINE</span>
+    <select class="hud-select" id="theme-mob" style="flex:1"><option value="cyber">◈ CYBER</option><option value="midnight">◈ MIDNIGHT</option><option value="light">◈ LIGHT</option></select>
+  </div>
+  <div class="mob-row">
+    <select class="hud-select" id="model-mob" style="flex:1"></select>
+    <select class="hud-select" id="agent-mob" style="flex:1"><option value="">▸ AUTO-ROUTING</option></select>
+  </div>
+  <div class="mob-row">
+    <button class="hud-btn primary" id="btn-api-mob" style="flex:1">⬡ API KEY</button>
+    <button class="hud-btn" id="btn-agents-mob" style="flex:1">⚙ AGENTS</button>
+    <button class="hud-btn" id="btn-clear-mob" style="flex:1">⌫ CLEAR</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div id="main-layout">
+
+  <!-- LOG PANEL -->
+  <div id="log-panel">
+    <div id="log-header">
+      <div id="log-title">⬡ ACTIVITY LOG</div>
+      <button id="log-toggle" title="Réduire">◀</button>
+    </div>
+    <div id="log-filter">
+      <button class="log-filter-btn active" data-filter="all">ALL</button>
+      <button class="log-filter-btn" data-filter="log-route">ROUTE</button>
+      <button class="log-filter-btn" data-filter="log-action">ACT</button>
+      <button class="log-filter-btn" data-filter="log-eval">EVAL</button>
+      <button class="log-filter-btn" data-filter="log-err">ERR</button>
+    </div>
+    <div id="log-list"></div>
+    <button id="log-clear">✕ EFFACER LOG</button>
+  </div>
+
+  <!-- CHAT ZONE -->
+  <div id="chat-zone">
+    <main id="chat-container"></main>
+    <div id="input-area">
+      <button id="voice-btn" class="fab" title="Dictée vocale">🎤</button>
+      <button id="file-btn" class="fab" title="Joindre fichier/image">📎</button>
+      <input type="file" id="file-input" accept="image/*,audio/*" style="display:none">
+      <textarea id="user-input" placeholder="Décrivez votre tâche… L'IA sélectionne automatiquement le meilleur agent. (Entrée = envoyer)" rows="1"></textarea>
+      <button id="send-btn">SEND ▶</button>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL (archives) -->
+  <div id="right-panel">
+    <div class="right-header">
+      <h3>⬡ ARCHIVES</h3>
+      <button class="btn-ghost" id="btn-new-arch" style="padding:3px 8px;font-size:9px;border-radius:3px">+ NEW</button>
+    </div>
+    <div class="panel-search"><input type="text" id="arch-search" placeholder="Rechercher…"></div>
+    <div class="archives-list" id="archives-list"><div class="archive-empty">Aucune conversation</div></div>
+  </div>
+</div>
+
+<button class="fab" id="scroll-bottom" style="display:none;">↓</button>
+
+<!-- MODAL API KEY -->
+<div class="modal-overlay" id="modal-api">
+  <div class="modal-box">
+    <div class="modal-header"><div class="modal-title">⬡ CLÉ API MISTRAL</div><button class="modal-close" id="close-api">✕</button></div>
+    <div class="modal-body">
+      <div class="info-block"><strong>Free Tier Mistral</strong> — accès gratuit sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--cyan)">console.mistral.ai</a> → API Keys</div>
+      <div class="field-group">
+        <label class="field-label">Clé API Mistral</label>
+        <input type="password" class="field-input" id="api-key-input" placeholder="Collez votre clé ici…">
+        <div class="field-hint">Format : min. 20 caractères</div>
+      </div>
+      <div class="btn-row" style="border:none;padding:0;margin-top:10px;">
+        <button class="btn-ghost" id="del-api">🗑 Supprimer</button>
+        <button class="btn-primary" id="save-api">💾 ENREGISTRER</button>
+      </div>
+      <div class="section-title">SERVEUR LOCAL (actions réelles)</div>
+      <div class="info-block">
+        Pour créer de vrais fichiers et lancer des aperçus <code style="font-family:var(--font-mono);font-size:10px;color:var(--cyan)">localhost:3000</code>, lancez le mini-serveur :<br><br>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--neon)">node server.js</span><br><br>
+        Téléchargez <code>server.js</code> via le bouton ci-dessous.
+      </div>
+      <button class="btn-ghost" id="dl-server" style="width:100%;justify-content:center;display:flex;">⬇ TÉLÉCHARGER server.js</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AGENTS -->
+<div class="modal-overlay" id="modal-agents">
+  <div class="modal-box">
+    <div class="modal-header"><div class="modal-title">⚙ AGENTS IA</div><button class="modal-close" id="close-agents">✕</button></div>
+    <div class="modal-body">
+      <div id="agents-list-modal"></div>
+      <div class="section-title">CRÉER UN AGENT</div>
+      <div class="field-group"><label class="field-label">Nom</label><input type="text" class="field-input" id="new-agent-name" placeholder="Ex: CodeArchitect, LegalBot…"></div>
+      <div class="field-group"><label class="field-label">Rôle & expertise</label><textarea class="field-textarea" id="new-agent-desc" rows="2" placeholder="Ex: Expert en architecture logicielle, analyse du code…"></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field-group"><label class="field-label">Température (0-2)</label><input type="range" id="new-agent-temp" min="0" max="2" step="0.1" value="0.7" style="width:100%;accent-color:var(--cyan)"><span id="new-agent-temp-val" style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">0.7</span></div>
+        <div class="field-group"><label class="field-label">Style</label><select class="field-input field-select" id="new-agent-style"><option value="auto">Auto</option><option value="concis">Concis & Direct</option><option value="detaille">Détaillé</option><option value="formel">Formel</option><option value="creatif">Créatif</option><option value="pedagogique">Pédagogique</option></select></div>
+      </div>
+      <div class="field-group"><label class="field-label">Instructions comportementales</label><textarea class="field-textarea" id="new-agent-instr" rows="3" placeholder="Règles spécifiques, format de réponse, contraintes…"></textarea></div>
+      <div class="btn-row"><button class="btn-ghost" id="close-agents-2">Annuler</button><button class="btn-primary" id="save-agent">⚙ CRÉER L'AGENT</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<!-- SETUP WIZARD -->
+<div id="wizard-overlay">
+  <div class="wiz-box">
+    <!-- Step 1 -->
+    <div class="wiz-step active" id="wiz-1">
+      <div class="wiz-logo-text">VOANH</div>
+      <div class="wiz-logo-sub">PERSONAL AI PLATFORM v4.0</div>
+      <div class="wiz-progress"><div class="wiz-dot active"></div><div class="wiz-dot"></div><div class="wiz-dot"></div></div>
+      <div class="wiz-title">Configuration initiale</div>
+      <div class="wiz-sub">Entrez votre clé API Mistral pour activer l'intelligence artificielle.</div>
+      <div class="field-group"><label class="field-label">🔑 Clé API Mistral</label><input type="password" class="field-input" id="wiz-key" placeholder="Collez votre clé ici…"><div class="field-hint">Obtenez-la gratuitement sur <a href="https://console.mistral.ai" target="_blank" style="color:var(--cyan)">console.mistral.ai</a></div></div>
+      <div class="btn-row" style="border:none;padding:0;margin-top:12px;"><button class="btn-primary" id="wiz-1-next" style="width:100%;justify-content:center;display:flex;">CONTINUER →</button></div>
+    </div>
+    <!-- Step 2 -->
+    <div class="wiz-step" id="wiz-2">
+      <div class="wiz-progress"><div class="wiz-dot done"></div><div class="wiz-dot active"></div><div class="wiz-dot"></div></div>
+      <div class="wiz-title">Définissez votre IA</div>
+      <div class="wiz-sub">Ces informations permettront à VOANH de générer 20 agents ultra-spécialisés et différenciés.</div>
+      <div class="field-group"><label class="field-label">🎯 Nom de votre IA</label><input type="text" class="field-input" id="wiz-name" placeholder="Ex : Atlas, Nexus, Sentinel…"></div>
+      <div class="field-group"><label class="field-label">🚀 Votre contexte et objectif principal</label><textarea class="field-textarea" id="wiz-goal" rows="4" placeholder="Ex : Je suis développeur freelance web. J'ai besoin d'aide pour le code, la gestion clients, la rédaction commerciale et la veille tech."></textarea><div class="field-hint">Plus vous êtes précis, plus les agents seront pertinents.</div></div>
+      <div class="btn-row" style="border:none;padding:0;margin-top:12px;">
+        <button class="btn-ghost" id="wiz-2-back">← Retour</button>
+        <button class="btn-primary" id="wiz-2-next">GÉNÉRER MES AGENTS →</button>
+      </div>
+    </div>
+    <!-- Step 3 -->
+    <div class="wiz-step" id="wiz-3">
+      <div class="wiz-progress"><div class="wiz-dot done"></div><div class="wiz-dot done"></div><div class="wiz-dot active"></div></div>
+      <div class="wiz-title" id="wiz-3-title">Génération des agents IA…</div>
+      <div class="wiz-sub" id="wiz-3-sub">Mistral analyse votre profil et crée 20 agents vraiment différenciés…</div>
+      <div id="wiz-loader" style="text-align:center;padding:20px 0;"><div style="font-size:32px;animation:spin 2s linear infinite;display:inline-block;">⚙</div><div style="font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:2px;margin-top:10px;" id="wiz-gen-detail">Connexion à Mistral AI…</div></div>
+      <div id="wiz-agents-preview" style="display:none"><div class="agent-gen-grid" id="wiz-agents-grid"></div><div class="btn-row" style="border:none;padding:8px 0 0;"><button class="btn-primary" id="wiz-finish" style="width:100%;justify-content:center;display:flex;">🚀 LANCER VOANH →</button></div></div>
+      <div id="wiz-gen-error" style="display:none">
+        <div class="info-block" style="border-left-color:var(--danger)"><strong style="color:var(--danger)">Erreur</strong><br><span id="wiz-err-msg"></span></div>
+        <div class="btn-row" style="border:none;padding:0;"><button class="btn-ghost" id="wiz-retry">↺ Réessayer</button><button class="btn-primary" id="wiz-skip">Passer →</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   CONFIG & MODELS
+════════════════════════════════════════ */
+const MODELS = [
+  {id:"mistral-large-2512",name:"🔥 Mistral Omega — Puissant",tokens:50000,temp:0.42,ctx:"4M"},
+  {id:"mistral-medium-2508",name:"⚡ Mistral Zenith — Équilibré",tokens:375000,temp:0.48,ctx:"-"},
+  {id:"codestral-2508",name:"💻 CodeForge — Code Expert",tokens:50000,temp:0.3,ctx:"4M"},
+  {id:"devstral-2512",name:"💻 DevMind — Full-Stack",tokens:50000,temp:0.35,ctx:"4M"},
+  {id:"ministral-8b-2512",name:"⚡ MicroGenius 8B — Quotidien",tokens:50000,temp:0.42,ctx:"4M"},
+  {id:"ministral-3b-2512",name:"⚡ NanoMind 3B — Ultra Rapide",tokens:50000,temp:0.42,ctx:"4M"},
+  {id:"magistral-medium-2509",name:"🔥 MagiCore — Raisonnement",tokens:75000,temp:0.48,ctx:"1B"},
+  {id:"mistral-small-2506",name:"⚡ Mistral Flash — Instantané",tokens:50000,temp:0.42,ctx:"4M"},
+  {id:"pixtral-12b-2409",name:"👁 Pixtral Vision — Images",tokens:50000,temp:0.42,ctx:"4M",vision:true},
+  {id:"pixtral-large-2411",name:"👁 Pixtral Pro — Vision Pro",tokens:50000,temp:0.42,ctx:"4M",vision:true},
+  {id:"open-mistral-nemo",name:"⚡ Nemo — Open Source",tokens:50000,temp:0.42,ctx:"4M"},
+];
+
+const TASK_TYPES = {
+  CODE: {label:"CODE",color:"#00e5ff",icon:"💻"},
+  RESEARCH: {label:"RECHERCHE",color:"#a78bfa",icon:"🔍"},
+  WRITING: {label:"RÉDACTION",color:"#34d399",icon:"✍"},
+  ANALYSIS: {label:"ANALYSE",color:"#f59e0b",icon:"📊"},
+  CREATIVE: {label:"CRÉATIF",color:"#f472b6",icon:"🎨"},
+  LEGAL: {label:"JURIDIQUE",color:"#fb923c",icon:"⚖"},
+  PEDAGOGY: {label:"PÉDAGOGIE",color:"#60a5fa",icon:"📚"},
+  GENERAL: {label:"GÉNÉRAL",color:"#94a3b8",icon:"◈"},
+};
+
+const EVAL_THRESHOLDS = {MIN_SCORE: 6.5, MAX_RETRIES: 2};
+
+const DB_NAME = "VOANH_V4_DB";
+const DB_VERSION = 1;
+const SERVER_URL = "http://localhost:3333";
+
+let state = {
+  apiKey: null, chatId: null, messages: [],
+  agent: null, model: "mistral-medium-2508",
+  memories: [], aiConfig: null,
+  attachedFile: null, logFilter: "all",
+  serverOnline: false,
+};
+
+/* ════════════════════════════════════════
+   UTILS
+════════════════════════════════════════ */
+const $ = s => document.querySelector(s);
+const uuid = () => crypto.randomUUID();
+const now = () => Date.now();
+const escHtml = t => (t||'').replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+
+function toast(msg, type="info") {
+  const t = document.createElement("div");
+  t.className = `toast ${type}`;
+  const icon = type==="error"?"⚠":type==="success"?"✓":"◈";
+  t.innerHTML = `<span style="color:${type==='error'?'var(--danger)':type==='success'?'var(--neon)':'var(--cyan)'}">${icon}</span><span>${msg}</span>`;
+  $("#toast-container").appendChild(t);
+  setTimeout(()=>t.remove(), 3800);
+}
+
+const setCookie = (n,v,d=365) => {
+  try{const e=new Date();e.setDate(e.getDate()+d);document.cookie=`${n}=${encodeURIComponent(v)};expires=${e.toUTCString()};path=/;SameSite=Strict`;}catch(e){}
+  try{localStorage.setItem('voanh_'+n,v);}catch(e){}
+};
+const getCookie = n => {
+  try{const m=document.cookie.match('(^|;)\\s*'+n+'\\s*=\\s*([^;]+)');if(m)return decodeURIComponent(m.pop());}catch(e){}
+  try{const v=localStorage.getItem('voanh_'+n);if(v)return v;}catch(e){}
+  return null;
+};
+const delCookie = n => {
+  try{document.cookie=`${n}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Strict`;}catch(e){}
+  try{localStorage.removeItem('voanh_'+n);}catch(e){}
+};
+const isValidKey = k => k && k.trim().length >= 20 && /^[A-Za-z0-9\-_]{20,}$/.test(k.trim());
+
+/* ════════════════════════════════════════
+   ACTIVITY LOG
+════════════════════════════════════════ */
+function log(msg, type="log-info") {
+  const list = $("#log-list");
+  if (!list) return;
+  const entry = document.createElement("div");
+  entry.className = `log-entry ${type}`;
+  if (state.logFilter !== "all" && !entry.classList.contains(state.logFilter)) {
+    entry.style.display = "none";
+  }
+  const time = new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  entry.innerHTML = `<span class="log-time">${time}</span>${escHtml(msg)}`;
+  list.appendChild(entry);
+  list.scrollTop = list.scrollHeight;
+  // Keep max 200 entries
+  const entries = list.querySelectorAll('.log-entry');
+  if (entries.length > 200) entries[0].remove();
+}
+
+/* ════════════════════════════════════════
+   INDEXEDDB
+════════════════════════════════════════ */
+const db = {
+  open: () => new Promise((res,rej) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      ['chats','agents','settings','memory'].forEach(s => {
+        if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, {keyPath:'id'});
+      });
+    };
+    req.onsuccess = e => { db.conn = e.target.result; res(); };
+    req.onerror = e => rej(e.target.error);
+  }),
+  put: (store,data) => new Promise((res,rej) => {
+    try{const tx=db.conn.transaction(store,'readwrite');const r=tx.objectStore(store).put(data);r.onsuccess=()=>res();r.onerror=e=>rej(e.target.error);}catch(e){rej(e);}
+  }),
+  get: (store,id) => new Promise((res,rej) => {
+    try{const tx=db.conn.transaction(store,'readonly');const r=tx.objectStore(store).get(id);r.onsuccess=()=>res(r.result);r.onerror=e=>rej(e.target.error);}catch(e){rej(e);}
+  }),
+  getAll: store => new Promise((res,rej) => {
+    try{const tx=db.conn.transaction(store,'readonly');const r=tx.objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=e=>rej(e.target.error);}catch(e){rej(e);}
+  }),
+  delete: (store,id) => new Promise((res,rej) => {
+    try{const tx=db.conn.transaction(store,'readwrite');const r=tx.objectStore(store).delete(id);r.onsuccess=()=>res();r.onerror=e=>rej(e.target.error);}catch(e){rej(e);}
+  })
+};
+
+/* ════════════════════════════════════════
+   MISTRAL API CALL
+════════════════════════════════════════ */
+async function callMistral(messages, modelId, temperature, maxTokens=4096) {
+  if (!state.apiKey) throw new Error("Clé API manquante");
+  const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+    method: "POST",
+    headers: {"Authorization":`Bearer ${state.apiKey}`,"Content-Type":"application/json"},
+    body: JSON.stringify({
+      model: modelId || state.model,
+      messages,
+      temperature: temperature ?? 0.5,
+      max_tokens: maxTokens,
+      top_p: 0.95
+    })
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    let msg = err.slice(0,200);
+    try{const j=JSON.parse(err);msg=j.message||j.error?.message||msg;}catch(e){}
+    throw new Error(msg);
+  }
+  const data = await res.json();
+  return data.choices?.[0]?.message?.content || "";
+}
+
+/* ════════════════════════════════════════
+   INTELLIGENT TASK ROUTING
+════════════════════════════════════════ */
+async function classifyTask(userMessage) {
+  log("🧠 Analyse de la tâche...", "log-think");
+  
+  const classifyPrompt = `Analyse ce message utilisateur et réponds UNIQUEMENT avec un JSON valide (pas de markdown, pas d'explication) :
+Message: "${userMessage.slice(0, 500)}"
+
+Réponds avec ce JSON exact :
+{
+  "task_type": "CODE|RESEARCH|WRITING|ANALYSIS|CREATIVE|LEGAL|PEDAGOGY|GENERAL",
+  "confidence": 0.0 à 1.0,
+  "complexity": "low|medium|high",
+  "requires_code": true|false,
+  "requires_search": true|false,
+  "language": "fr|en|other",
+  "keywords": ["mot1","mot2","mot3"],
+  "best_agent_qualities": ["qualité1","qualité2"]
+}`;
+
+  try {
+    const result = await callMistral(
+      [{role:"user",content:classifyPrompt}],
+      "ministral-3b-2512", 0.1, 512
+    );
+    const clean = result.replace(/```json|```/g,'').trim();
+    const parsed = JSON.parse(clean);
+    log(`→ Type: ${parsed.task_type} (confiance: ${Math.round((parsed.confidence||0)*100)}%)`, "log-route");
+    return parsed;
+  } catch(e) {
+    log(`→ Classification échouée, type: GENERAL`, "log-route");
+    return {task_type:"GENERAL", confidence:0.5, complexity:"medium", requires_code:false};
+  }
+}
+
+async function selectBestAgent(taskClassification) {
+  const agents = await db.getAll('agents');
+  if (!agents || !agents.length) return null;
+  
+  // If user manually selected an agent, use it
+  const manualAgent = state.agent;
+  if (manualAgent) {
+    log(`→ Agent manuel: "${manualAgent.name}"`, "log-route");
+    return manualAgent;
+  }
+
+  // Auto-routing: ask Mistral to pick the best agent
+  log("🔀 Sélection automatique de l'agent...", "log-route");
+  
+  const agentsSummary = agents.map((a,i) => `${i+1}. ${a.name}: ${a.desc?.slice(0,100)}`).join('\n');
+  const routingPrompt = `Tu dois choisir le meilleur agent pour cette tâche.
+
+Tâche classifiée: ${taskClassification.task_type} (complexité: ${taskClassification.complexity})
+Mots-clés: ${(taskClassification.keywords||[]).join(', ')}
+Qualités requises: ${(taskClassification.best_agent_qualities||[]).join(', ')}
+
+Agents disponibles:
+${agentsSummary}
+
+Réponds UNIQUEMENT avec le numéro de l'agent le plus adapté (juste le chiffre, rien d'autre).`;
+
+  try {
+    const result = await callMistral(
+      [{role:"user",content:routingPrompt}],
+      "ministral-3b-2512", 0.1, 10
+    );
+    const idx = parseInt(result.trim()) - 1;
+    if (idx >= 0 && idx < agents.length) {
+      const selected = agents[idx];
+      log(`→ Agent sélectionné: "${selected.name}"`, "log-route");
+      return selected;
+    }
+  } catch(e) {}
+  
+  // Fallback: keyword matching
+  const taskKeywords = (taskClassification.keywords||[]).join(' ').toLowerCase();
+  const scored = agents.map(a => ({
+    agent: a,
+    score: (a.name+' '+(a.desc||'')+' '+(a.taskTypes||[]).join(' ')).toLowerCase().split(' ')
+      .filter(w => w.length > 2).reduce((s,w) => s + (taskKeywords.includes(w) ? 1 : 0), 0)
+  })).sort((a,b) => b.score - a.score);
+  
+  if (scored[0].score > 0) {
+    log(`→ Agent (fallback): "${scored[0].agent.name}"`, "log-route");
+    return scored[0].agent;
+  }
+  return null;
+}
+
+/* ════════════════════════════════════════
+   AUTO-EVALUATION (Karpathy-style)
+════════════════════════════════════════ */
+async function evaluateResponse(originalTask, response, attempt) {
+  log(`🔍 Auto-évaluation (tentative ${attempt})...`, "log-eval");
+  
+  const evalPrompt = `Évalue objectivement cette réponse IA.
+
+TÂCHE ORIGINALE: "${originalTask.slice(0, 300)}"
+RÉPONSE: "${response.slice(0, 800)}"
+
+Critères d'évaluation (0-10 chacun):
+1. Pertinence (répond à la vraie question)
+2. Complétude (rien d'important manquant)
+3. Précision (informations correctes)
+4. Clarté (bien structuré, facile à comprendre)
+5. Utilité pratique (actionnable)
+
+Réponds UNIQUEMENT avec ce JSON :
+{
+  "score_total": 0.0 à 10.0,
+  "scores": {"pertinence":0,"completude":0,"precision":0,"clarte":0,"utilite":0},
+  "issues": ["problème1","problème2"],
+  "should_retry": true|false,
+  "improvement_hint": "Conseil pour améliorer en 1 phrase"
+}`;
+
+  try {
+    const result = await callMistral(
+      [{role:"user",content:evalPrompt}],
+      "ministral-3b-2512", 0.1, 400
+    );
+    const clean = result.replace(/```json|```/g,'').trim();
+    const eval_ = JSON.parse(clean);
+    const score = eval_.score_total || 5;
+    
+    if (score >= EVAL_THRESHOLDS.MIN_SCORE) {
+      log(`✓ Score: ${score.toFixed(1)}/10 — Réponse validée`, "log-ok");
+    } else {
+      log(`⚠ Score: ${score.toFixed(1)}/10 — ${eval_.improvement_hint||'Amélioration nécessaire'}`, "log-eval");
+    }
+    return eval_;
+  } catch(e) {
+    log(`→ Évaluation ignorée (erreur parse)`, "log-info");
+    return {score_total: 7, should_retry: false};
+  }
+}
+
+async function improveResponse(originalTask, badResponse, hint, agent) {
+  log("🔄 Amélioration de la réponse...", "log-eval");
+  
+  const improvePrompt = buildSystemForAgent(agent) + `\n\nTu as fourni une réponse insuffisante. Améliore-la en tenant compte de ce conseil: "${hint}"\n\nTÂCHE: ${originalTask}\nTA RÉPONSE PRÉCÉDENTE: ${badResponse.slice(0,600)}\n\nFournis une réponse améliorée, plus complète et précise.`;
+  
+  return await callMistral(
+    [{role:"system",content:improvePrompt},{role:"user",content:originalTask}],
+    agent?.modelPref || state.model,
+    agent?.temperature ?? 0.5
+  );
+}
+
+/* ════════════════════════════════════════
+   SYSTEM PROMPT BUILDER
+════════════════════════════════════════ */
+function buildSystemForAgent(agent) {
+  const aiName = state.aiConfig?.name || 'VOANH';
+  let sys = `Tu es ${aiName}`;
+  
+  if (agent) {
+    sys = `Tu es l'agent "${agent.name}" de la plateforme ${aiName}.\n`;
+    sys += `Rôle et expertise: ${agent.desc || ''}\n`;
+    
+    if (agent.instructions) sys += `\nInstructions comportementales:\n${agent.instructions}\n`;
+    
+    const styleMap = {
+      concis: "Réponds de manière concise et directe. Maximum 3 paragraphes sauf si code requis.",
+      detaille: "Fournis des réponses exhaustives et détaillées avec exemples concrets.",
+      formel: "Maintiens un ton formel et professionnel. Structure tes réponses avec des sections.",
+      creatif: "Sois créatif et innovant. Propose des approches originales et inattendues.",
+      pedagogique: "Explique toujours avec une analogie, puis un exemple concret. Vérifie la compréhension.",
+    };
+    if (agent.style && styleMap[agent.style]) sys += `\nStyle de réponse: ${styleMap[agent.style]}\n`;
+    if (agent.forbidden) sys += `\nNE JAMAIS: ${agent.forbidden}\n`;
+  } else {
+    sys += `, une IA généraliste puissante. Tu es précis, professionnel et helpful.`;
+  }
+  
+  // Inject relevant memories
+  const relevantMems = getRelevantMemories("context", 4);
+  if (relevantMems.length) {
+    sys += `\n\n[MÉMOIRE CONTEXTUELLE]\n${relevantMems.join('\n')}`;
+  }
+  
+  sys += "\n\nRéponds dans la langue de l'utilisateur. Sois précis et structuré.";
+  return sys;
+}
+
+function getRelevantMemories(query, limit=4) {
+  if (!state.memories?.length) return [];
+  const q = query.toLowerCase();
+  return state.memories
+    .map(m => ({...m, score: (m.content||'').toLowerCase().includes(q)?2:0}))
+    .filter(m => m.score > 0)
+    .sort((a,b) => b.score-a.score)
+    .slice(0, limit)
+    .map(m => `[MEM] ${m.content}`);
+}
+
+/* ════════════════════════════════════════
+   PERMISSION SYSTEM
+════════════════════════════════════════ */
+function requestPermission(action, details, onAllow, onDeny) {
+  log(`🔐 Demande de permission: ${action}`, "log-action");
+  
+  const card = document.createElement("div");
+  card.className = "perm-card";
+  card.innerHTML = `
+    <div class="perm-card-title">⚠ DEMANDE D'ACTION</div>
+    <div class="perm-card-body">L'agent veut effectuer: <strong>${escHtml(action)}</strong></div>
+    <div class="perm-card-path">${escHtml(details)}</div>
+    <div class="perm-card-btns">
+      <button class="perm-btn allow">✓ Autoriser</button>
+      <button class="perm-btn deny">✕ Refuser</button>
+      <button class="perm-btn details">ℹ Détails</button>
+    </div>`;
+  
+  $("#chat-container").appendChild(card);
+  $("#chat-container").scrollTop = 999999;
+  
+  card.querySelector('.perm-btn.allow').onclick = () => {
+    card.innerHTML = `<div class="perm-card-title" style="color:var(--neon)">✓ ACTION AUTORISÉE</div><div class="perm-card-body" style="color:var(--text-dim)">${escHtml(details)}</div>`;
+    log(`✓ Permission accordée: ${action}`, "log-ok");
+    onAllow && onAllow();
+  };
+  card.querySelector('.perm-btn.deny').onclick = () => {
+    card.innerHTML = `<div class="perm-card-title" style="color:var(--danger)">✕ ACTION REFUSÉE</div>`;
+    log(`✕ Permission refusée: ${action}`, "log-err");
+    onDeny && onDeny();
+  };
+  card.querySelector('.perm-btn.details').onclick = () => {
+    toast(`Action: ${action} | Détails: ${details}`, "info");
+  };
+}
+
+/* ════════════════════════════════════════
+   SERVER COMMUNICATION
+════════════════════════════════════════ */
+async function checkServer() {
+  try {
+    const res = await fetch(`${SERVER_URL}/ping`, {signal: AbortSignal.timeout(2000)});
+    if (res.ok) {
+      state.serverOnline = true;
+      $("#server-status").textContent = "⬡ LOCAL: ON";
+      $("#server-status").className = "connected";
+      log("✓ Serveur local connecté sur :3333", "log-ok");
+      return true;
+    }
+  } catch(e) {}
+  state.serverOnline = false;
+  $("#server-status").textContent = "⬡ LOCAL: OFF";
+  $("#server-status").className = "disconnected";
+  return false;
+}
+
+async function serverAction(action, payload) {
+  if (!state.serverOnline) {
+    toast("Serveur local hors ligne. Lancez: node server.js", "error");
+    return null;
+  }
+  try {
+    const res = await fetch(`${SERVER_URL}/action`, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({action, ...payload})
+    });
+    return await res.json();
+  } catch(e) {
+    log(`✕ Erreur serveur: ${e.message}`, "log-err");
+    return null;
+  }
+}
+
+async function createFile(filePath, content) {
+  return new Promise(resolve => {
+    requestPermission(
+      "Créer un fichier",
+      filePath,
+      async () => {
+        log(`📁 Création: ${filePath}`, "log-action");
+        const result = await serverAction("create_file", {path: filePath, content});
+        if (result?.success) {
+          log(`✓ Fichier créé: ${filePath}`, "log-ok");
+          toast(`Fichier créé: ${filePath}`, "success");
+          if (result.preview_url) {
+            addSystemMessage(`✓ Fichier créé ! Aperçu: <a href="${result.preview_url}" target="_blank" style="color:var(--cyan)">${result.preview_url}</a>`);
+          }
+          resolve(true);
+        } else {
+          log(`✕ Échec création: ${filePath}`, "log-err");
+          resolve(false);
+        }
+      },
+      () => resolve(false)
+    );
+  });
+}
+
+async function runCommand(cmd) {
+  return new Promise(resolve => {
+    requestPermission(
+      "Exécuter une commande",
+      cmd,
+      async () => {
+        log(`▶ Exécution: ${cmd}`, "log-action");
+        const result = await serverAction("run_command", {command: cmd});
+        if (result?.output) {
+          addSystemMessage(`Terminal:\n\`\`\`\n${result.output}\n\`\`\``);
+          if (result.url) {
+            addSystemMessage(`🌐 Aperçu disponible: <a href="${result.url}" target="_blank" style="color:var(--cyan);font-family:var(--font-mono)">${result.url}</a>`);
+          }
+          log(`✓ Commande exécutée`, "log-ok");
+        }
+        resolve(result);
+      },
+      () => resolve(null)
+    );
+  });
+}
+
+/* ════════════════════════════════════════
+   DETECT & EXECUTE ACTIONS IN RESPONSE
+════════════════════════════════════════ */
+async function detectAndExecuteActions(responseText) {
+  // Detect code blocks that should be saved as files
+  const filePattern = /```(\w+)\n\/\/ FILE: ([^\n]+)\n([\s\S]*?)```/g;
+  let match;
+  while ((match = filePattern.exec(responseText)) !== null) {
+    const [, lang, filePath, code] = match;
+    await createFile(filePath.trim(), code.trim());
+  }
+  
+  // Detect explicit file creation commands
+  const createPattern = /\[CREATE_FILE: ([^\]]+)\]\n([\s\S]*?)\[\/CREATE_FILE\]/g;
+  while ((match = createPattern.exec(responseText)) !== null) {
+    const [, filePath, content] = match;
+    await createFile(filePath.trim(), content.trim());
+  }
+  
+  // Detect npm/node commands
+  const cmdPattern = /\[RUN: ([^\]]+)\]/g;
+  while ((match = cmdPattern.exec(responseText)) !== null) {
+    const [, cmd] = match;
+    await runCommand(cmd.trim());
+  }
+}
+
+/* ════════════════════════════════════════
+   MAIN SEND MESSAGE
+════════════════════════════════════════ */
+async function sendMessage() {
+  const txt = $("#user-input").value.trim();
+  if (!txt && !state.attachedFile) return;
+  if (!state.apiKey) {
+    toast("Configurez votre clé API", "error");
+    openModal("modal-api");
+    return;
+  }
+
+  const userMsg = {role:"user", content:txt, ts:now(), imageData:state.attachedFile?.type==='image'?state.attachedFile.data:null};
+  state.messages.push(userMsg);
+  renderMessages();
+  $("#user-input").value = "";
+  autoResize();
+  
+  const sendBtn = $("#send-btn");
+  sendBtn.disabled = true;
+  sendBtn.innerHTML = '<span class="spin-ring"></span>';
+  showTyping();
+  
+  // Detach file
+  if (state.attachedFile) {
+    state.attachedFile = null;
+    updateFilePreview();
+  }
+  
+  await saveChat();
+  log(`📨 Message reçu (${txt.length} chars)`, "log-info");
+  
+  try {
+    // STEP 1: Classify task
+    const taskClass = await classifyTask(txt);
+    
+    // STEP 2: Select best agent
+    const selectedAgent = await selectBestAgent(taskClass);
+    
+    // STEP 3: Build context
+    const sysPrompt = buildSystemForAgent(selectedAgent);
+    const contextMsgs = [
+      {role:"system", content:sysPrompt},
+      ...(state.messages||[]).slice(-20).filter(m=>m.role!=='system').map(m=>({
+        role:m.role,
+        content: m.imageData
+          ? [{type:"image_url",image_url:m.imageData},{type:"text",text:m.content||"Analyse cette image"}]
+          : m.content
+      }))
+    ];
+    
+    const activeModel = selectedAgent?.modelPref || state.model;
+    const activeTemp = selectedAgent?.temperature ?? (MODELS.find(m=>m.id===activeModel)?.temp || 0.5);
+    const activeMaxTok = selectedAgent?.maxTokens || 4096;
+    
+    log(`⚙ Génération (${activeModel})...`, "log-info");
+    
+    // STEP 4: Generate response
+    let response = await callMistral(contextMsgs, activeModel, activeTemp, activeMaxTok);
+    log(`✓ Réponse générée (${response.length} chars)`, "log-ok");
+    
+    // STEP 5: Auto-evaluate (Karpathy-style)
+    let evalResult = await evaluateResponse(txt, response, 1);
+    let evalBadge = 'ok';
+    
+    if (evalResult.should_retry && evalResult.score_total < EVAL_THRESHOLDS.MIN_SCORE) {
+      // STEP 6: Improve if needed
+      evalBadge = 'retry';
+      log(`🔄 Amélioration (score ${evalResult.score_total.toFixed(1)}/10)...`, "log-eval");
+      const improved = await improveResponse(txt, response, evalResult.improvement_hint || "Sois plus précis et complet", selectedAgent);
+      if (improved && improved.length > response.length * 0.5) {
+        response = improved;
+        const eval2 = await evaluateResponse(txt, response, 2);
+        evalResult = eval2;
+        evalBadge = eval2.score_total >= EVAL_THRESHOLDS.MIN_SCORE ? 'ok' : 'warn';
+        log(`✓ Réponse améliorée (score ${eval2.score_total?.toFixed(1)||'?'}/10)`, "log-ok");
+      }
+    } else if (evalResult.score_total >= 8) {
+      evalBadge = 'ok';
+    } else {
+      evalBadge = 'warn';
+    }
+    
+    // STEP 7: Add to messages
+    hideTyping();
+    const assistantMsg = {
+      role:"assistant", content:response, ts:now(),
+      agentName: selectedAgent?.name,
+      evalScore: evalResult.score_total,
+      evalBadge,
+      taskType: taskClass.task_type,
+    };
+    state.messages.push(assistantMsg);
+    renderMessages();
+    await saveChat();
+    updateCtxMeter();
+    
+    // STEP 8: Detect & execute file/command actions
+    await detectAndExecuteActions(response);
+    
+  } catch(e) {
+    hideTyping();
+    log(`✕ Erreur: ${e.message}`, "log-err");
+    toast(`Erreur: ${e.message.slice(0,80)}`, "error");
+    state.messages.push({role:"assistant", content:`⚠ Erreur: ${e.message}`, ts:now()});
+    renderMessages();
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.innerHTML = "SEND ▶";
+  }
+}
+
+/* ════════════════════════════════════════
+   RENDER MESSAGES
+════════════════════════════════════════ */
+function renderMessages() {
+  const c = $("#chat-container");
+  const msgs = (state.messages||[]).filter(m=>m.role!=='system');
+  
+  if (!msgs.length) {
+    c.innerHTML = `<div class="welcome-banner">
+      <div class="wv-logo">${state.aiConfig?.name||'VOANH'}</div>
+      <div class="wv-sub">PERSONAL AI PLATFORM v4.0 — ROUTING INTELLIGENT</div>
+      <p>Routing automatique par IA · Auto-évaluation Karpathy · Log d'activité · Actions réelles<br><br>
+      Entrez votre message — l'IA sélectionne automatiquement le meilleur agent.</p>
+    </div>`;
+    return;
+  }
+  
+  c.innerHTML = '';
+  msgs.forEach(m => {
+    if (m.isPerm) return; // permissions are handled separately
+    const div = document.createElement("div");
+    
+    if (m.isSystem) {
+      div.className = "message system-info";
+      div.innerHTML = m.content;
+      c.appendChild(div);
+      return;
+    }
+    
+    div.className = `message ${m.role}${m.agentName?' routed':''}`;
+    const label = m.role==='user' ? '▸ VOUS' : `▸ ${m.agentName || (state.aiConfig?.name||'VOANH')}`;
+    const agentBadge = m.agentName ? `<span class="msg-agent-badge">${escHtml(m.agentName)}</span>` : '';
+    const taskBadge = m.taskType ? `<span style="font-family:var(--font-mono);font-size:9px;color:var(--text-dim)">${TASK_TYPES[m.taskType]?.icon||''} ${m.taskType}</span>` : '';
+    
+    let evalHtml = '';
+    if (m.evalBadge) {
+      const labels = {ok:'✓ VALIDÉ', warn:'⚠ ACCEPTABLE', retry:'🔄 AMÉLIORÉ'};
+      evalHtml = `<span class="eval-badge eval-${m.evalBadge}">${labels[m.evalBadge]||''} ${m.evalScore?m.evalScore.toFixed(1)+'/10':''}</span>`;
+    }
+    
+    const imgHtml = m.imageData ? `<div style="margin-bottom:8px"><img src="${m.imageData}" style="max-width:200px;border-radius:6px;border:var(--border)" alt="Image"></div>` : '';
+    const msgId = m.ts || Date.now();
+    
+    div.innerHTML = `
+      <div class="msg-label">${escHtml(label)} ${agentBadge} ${taskBadge}</div>
+      ${imgHtml}
+      <div class="message-content" id="mc-${msgId}">${escHtml(m.content||'')}</div>
+      <div class="msg-meta">
+        <span>${new Date(m.ts||0).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>
+        ${evalHtml}
+      </div>
+      <div class="msg-actions">
+        <button class="msg-action-btn" onclick="copyMsg(${msgId})">⎘ COPIER</button>
+        <button class="msg-action-btn" onclick="saveToMem(${msgId})">⬡ MÉMO</button>
+        ${m.role==='assistant'?`<button class="msg-action-btn" onclick="window.print()">🖨 PDF</button>`:''}
+      </div>`;
+    c.appendChild(div);
+  });
+  c.scrollTop = 999999;
+}
+
+function addSystemMessage(html) {
+  state.messages.push({role:'assistant', content:html, ts:now(), isSystem:true});
+  renderMessages();
+}
+
+function showTyping() {
+  const d = document.createElement("div");
+  d.className="typing-indicator";d.id="typing";
+  d.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  $("#chat-container").appendChild(d);
+  $("#chat-container").scrollTop=999999;
+}
+function hideTyping(){const t=$("#typing");if(t)t.remove();}
+
+window.copyMsg = ts => {
+  const el = document.getElementById('mc-'+ts);
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText||el.textContent).then(()=>toast("Copié !","success"));
+};
+window.saveToMem = async ts => {
+  const el = document.getElementById('mc-'+ts);
+  if(!el)return;
+  const text = (el.innerText||el.textContent).slice(0,200);
+  const entry={id:uuid(),content:text,created:now()};
+  await db.put('memory',entry);
+  state.memories.push(entry);
+  toast("Ajouté à la mémoire","success");
+};
+
+/* ════════════════════════════════════════
+   CHAT PERSISTENCE
+════════════════════════════════════════ */
+async function saveChat() {
+  if (!state.chatId) return;
+  try {
+    const existing = await db.get('chats',state.chatId).catch(()=>null);
+    await db.put('chats',{
+      id:state.chatId, model:state.model,
+      messages:state.messages,
+      title:(state.messages||[]).filter(m=>m.role==='user')[0]?.content?.slice(0,50)||'Nouvelle conversation',
+      updated:now(), fav:existing?.fav||false
+    });
+    renderArchives();
+  } catch(e){}
+}
+
+async function newChat() {
+  state.chatId = uuid();
+  state.messages = [{role:"system",content:buildSystemForAgent(state.agent),ts:now()}];
+  await saveChat();
+  try{await db.put('settings',{id:'currentChatId',value:state.chatId});}catch(e){}
+  renderMessages();
+  log("+ Nouvelle conversation créée","log-info");
+}
+
+async function loadChat(id) {
+  try{
+    const chat = await db.get('chats',id);
+    if(!chat)return;
+    state.chatId=id;
+    state.messages=chat.messages||[];
+    state.model=chat.model||state.model;
+    $("#model-select").value=state.model;
+    renderMessages();
+    renderArchives();
+  }catch(e){}
+}
+
+/* ════════════════════════════════════════
+   ARCHIVES
+════════════════════════════════════════ */
+let archSearch = "";
+async function renderArchives() {
+  const list = $("#archives-list");
+  if(!list)return;
+  try{
+    let chats = await db.getAll('chats')||[];
+    chats = chats.sort((a,b)=>(b.updated||0)-(a.updated||0));
+    if(archSearch){const q=archSearch.toLowerCase();chats=chats.filter(c=>(c.title||'').toLowerCase().includes(q));}
+    if(!chats.length){list.innerHTML='<div class="archive-empty">Aucune conversation</div>';return;}
+    list.innerHTML=chats.map(c=>`
+      <div class="archive-item${c.id===state.chatId?' active-chat':''}" onclick="loadChat('${c.id}')">
+        <div style="flex:1;min-width:0">
+          <div class="archive-item-title">${escHtml(c.title||'Sans titre')}</div>
+          <div class="archive-item-meta">
+            <span>${(c.messages||[]).filter(m=>m.role!=='system').length} msg</span>
+            <span>${c.updated?new Date(c.updated).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'}):'—'}</span>
+          </div>
+        </div>
+        <button class="archive-del" onclick="event.stopPropagation();delChat('${c.id}')">✕</button>
+      </div>`).join('');
+  }catch(e){list.innerHTML='<div class="archive-empty">Erreur</div>';}
+}
+window.loadChat = loadChat;
+window.delChat = async id => {
+  if(!confirm("Supprimer ?"))return;
+  await db.delete('chats',id);
+  if(state.chatId===id)await newChat();
+  renderArchives();
+  toast("Supprimée","success");
+};
+
+/* ════════════════════════════════════════
+   AGENTS
+════════════════════════════════════════ */
+async function loadAgents() {
+  const agents = await db.getAll('agents')||[];
+  // Update main select
+  const sel = $("#agent-select");
+  sel.innerHTML='<option value="">▸ AUTO-ROUTING</option>';
+  agents.forEach(a=>{
+    const opt=document.createElement("option");
+    opt.value=a.id;opt.textContent=`◈ ${a.name}`;sel.appendChild(opt);
+  });
+  // Update modal list
+  const listEl = $("#agents-list-modal");
+  if(!listEl)return;
+  if(!agents.length){listEl.innerHTML='<div style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:12px">Aucun agent. Créez-en un ou lancez le wizard pour en générer 20.</div>';return;}
+  listEl.innerHTML=`<div style="font-family:var(--font-mono);font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:8px">AGENTS EXISTANTS (${agents.length})</div>`
+    +agents.map(a=>`
+    <div class="agent-card${state.agent?.id===a.id?' active-agent':''}" onclick="activateAgent('${a.id}')">
+      <div><div class="agent-card-name">◈ ${escHtml(a.name)}</div><div class="agent-card-desc">${escHtml((a.desc||'').slice(0,70))}${(a.desc||'').length>70?'…':''}</div></div>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <span class="agent-card-badge" style="background:${a.temperature>1?'var(--violet-dim)':a.temperature>0.5?'var(--neon-dim)':'var(--cyan-dim)'};border:1px solid ${a.temperature>1?'rgba(124,58,237,0.4)':a.temperature>0.5?'rgba(0,255,157,0.3)':'rgba(0,229,255,0.3)'};color:${a.temperature>1?'#a78bfa':a.temperature>0.5?'var(--neon)':'var(--cyan)'}">T:${a.temperature?.toFixed(1)||'0.7'}</span>
+        <button class="msg-action-btn" onclick="event.stopPropagation();deleteAgent('${a.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+window.activateAgent = async id => {
+  try{
+    const ag=await db.get('agents',id);
+    if(ag){state.agent=ag;$("#agent-select").value=id;toast(`Agent "${ag.name}" activé`,"success");log(`→ Agent activé: ${ag.name}`,"log-route");await loadAgents();}
+  }catch(e){}
+};
+window.deleteAgent = async id => {
+  if(!confirm("Supprimer ?"))return;
+  await db.delete('agents',id);
+  if(state.agent?.id===id)state.agent=null;
+  await loadAgents();
+  toast("Agent supprimé","success");
+};
+
+/* ════════════════════════════════════════
+   WIZARD — GENERATE REAL AGENTS
+════════════════════════════════════════ */
+async function generateAgents(apiKey, aiName, aiGoal) {
+  const prompt = `Tu dois créer EXACTEMENT 20 agents IA ultra-spécialisés pour ${aiName}.
+
+Contexte utilisateur: "${aiGoal}"
+
+CONTRAINTE ABSOLUE : Chaque agent doit avoir un comportement VRAIMENT DIFFÉRENT des autres. 
+Les différences doivent être observables dans la température, le style, les instructions, et le domaine.
+
+Types d'agents à créer (un mix de ces catégories selon le contexte) :
+- Agents techniques (code, architecture, debug, sécurité, devops)
+- Agents analytiques (data, recherche, fact-checking, audit)
+- Agents rédaction (copywriting, SEO, emails, contenu)
+- Agents stratégiques (business, marketing, pricing, roadmap)
+- Agents créatifs (brainstorming, UX, design thinking)
+- Agents pédagogiques (explication, formation, documentation)
+- Agents critiques (devil's advocate, review, risques)
+- Agents spécialisés selon le contexte utilisateur
+
+Réponds UNIQUEMENT avec un JSON valide (pas de markdown) :
+{
+  "agents": [
+    {
+      "name": "Nom précis de l'agent (max 3 mots)",
+      "desc": "Description du rôle (max 90 chars)",
+      "instructions": "Instructions détaillées UNIQUES à cet agent (200-350 chars) — comportement, format de réponse, ce qu'il fait que les autres ne font pas",
+      "taskTypes": ["TYPE1","TYPE2"],
+      "style": "concis|detaille|formel|creatif|pedagogique|auto",
+      "temperature": 0.1 à 1.8,
+      "forbidden": "Ce que cet agent ne fait jamais (optionnel)",
+      "modelPref": ""
+    }
+  ]
+}`;
+
+  const res = await callMistral(
+    [{role:"user",content:prompt}],
+    "mistral-large-2512", 0.9, 8000
+  );
+  const clean = res.replace(/```json|```/g,'').trim();
+  const parsed = JSON.parse(clean);
+  if (!parsed.agents?.length) throw new Error("Réponse invalide");
+  return parsed.agents;
+}
+
+/* ════════════════════════════════════════
+   UTILS UI
+════════════════════════════════════════ */
+function autoResize() {
+  const ta = $("#user-input");
+  ta.style.height='auto';
+  ta.style.height=Math.min(ta.scrollHeight,140)+'px';
+}
+function updateCtxMeter() {
+  try{
+    const chars=(state.messages||[]).slice(-20).reduce((s,m)=>s+(m.content||'').length,0);
+    const model=MODELS.find(m=>m.id===state.model);
+    const pct=Math.min(100,Math.round(chars/(model?.tokens||50000)/4*100));
+    const bar=$("#ctx-bar");const label=$("#ctx-label");
+    if(bar&&label){
+      bar.style.width=pct+'%';
+      bar.className='ctx-fill'+(pct>80?' danger':pct>60?' warn':'');
+      label.textContent=pct+'%';
+    }
+  }catch(e){}
+}
+function openModal(id){document.getElementById(id)?.classList.add("active");}
+function closeModal(id){document.getElementById(id)?.classList.remove("active");}
+
+/* ════════════════════════════════════════
+   FILE UPLOAD
+════════════════════════════════════════ */
+function initFileUpload() {
+  const btn=$("#file-btn"), inp=$("#file-input");
+  if(!btn||!inp)return;
+  btn.onclick=()=>inp.click();
+  inp.onchange=async e=>{
+    const file=e.target.files[0];
+    if(!file)return;
+    if(file.type.startsWith('image/')){
+      const reader=new FileReader();
+      reader.onload=ev=>{state.attachedFile={type:'image',data:ev.target.result,name:file.name,mimeType:file.type};updateFilePreview();};
+      reader.readAsDataURL(file);
+    } else {
+      toast("Seules les images sont supportées pour l'instant","error");
+    }
+    inp.value='';
+  };
+}
+function updateFilePreview() {
+  const area=$("#input-area");
+  let prev=document.getElementById('file-prev');
+  if(!state.attachedFile){if(prev)prev.remove();return;}
+  if(!prev){prev=document.createElement('div');prev.id='file-prev';prev.style.cssText='display:flex;align-items:center;gap:8px;background:var(--hull);border:var(--hud-border);border-radius:var(--r);padding:7px 10px;margin-bottom:6px;font-family:var(--font-mono);font-size:11px;color:var(--text);';area.parentNode.insertBefore(prev,area);}
+  prev.innerHTML=`🖼 <strong style="color:var(--cyan)">${state.attachedFile.name}</strong><button onclick="clearFile()" style="margin-left:auto;background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:12px;">✕</button>`;
+}
+window.clearFile=()=>{state.attachedFile=null;updateFilePreview();};
+
+/* ════════════════════════════════════════
+   SERVER.JS DOWNLOAD
+════════════════════════════════════════ */
+function downloadServerJs() {
+  const code = `// VOANH AI — Mini-serveur local Node.js
+// Lancez: node server.js
+// Puis ouvrez VOANH dans votre navigateur
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { exec } = require('child_process');
+const url = require('url');
+
+const PORT = 3333;
+const CORS = 'http://localhost:8080, file://, null';
+
+function respond(res, status, data) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer((req, res) => {
+  if (req.method === 'OPTIONS') { respond(res, 200, {}); return; }
+
+  const parsedUrl = url.parse(req.url);
+
+  // Health check
+  if (parsedUrl.pathname === '/ping') {
+    respond(res, 200, { ok: true, version: '1.0' });
+    return;
+  }
+
+  // Actions
+  if (parsedUrl.pathname === '/action' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+
+        if (payload.action === 'create_file') {
+          const filePath = path.resolve(process.cwd(), payload.path);
+          const dir = path.dirname(filePath);
+          if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(filePath, payload.content, 'utf8');
+          console.log('[VOANH] Fichier créé:', filePath);
+          respond(res, 200, {
+            success: true,
+            path: filePath,
+            preview_url: filePath.endsWith('.html') ? \`http://localhost:\${PORT}/preview?file=\${encodeURIComponent(payload.path)}\` : null
+          });
+
+        } else if (payload.action === 'run_command') {
+          exec(payload.command, { cwd: process.cwd() }, (err, stdout, stderr) => {
+            const output = stdout || stderr || (err?.message || 'OK');
+            console.log('[VOANH] Commande:', payload.command);
+            console.log('[VOANH] Output:', output.slice(0, 500));
+            respond(res, 200, {
+              success: !err,
+              output: output.slice(0, 2000),
+              url: payload.command.includes('npm run dev') || payload.command.includes('npm start') ? 'http://localhost:3000' : null
+            });
+          });
+
+        } else if (payload.action === 'read_file') {
+          const filePath = path.resolve(process.cwd(), payload.path);
+          if (fs.existsSync(filePath)) {
+            const content = fs.readFileSync(filePath, 'utf8');
+            respond(res, 200, { success: true, content });
+          } else {
+            respond(res, 404, { success: false, error: 'Fichier non trouvé' });
+          }
+
+        } else if (payload.action === 'list_files') {
+          const dirPath = path.resolve(process.cwd(), payload.path || '.');
+          if (fs.existsSync(dirPath)) {
+            const files = fs.readdirSync(dirPath);
+            respond(res, 200, { success: true, files });
+          } else {
+            respond(res, 404, { success: false, error: 'Dossier non trouvé' });
+          }
+
+        } else {
+          respond(res, 400, { error: 'Action inconnue: ' + payload.action });
+        }
+
+      } catch (e) {
+        respond(res, 500, { error: e.message });
+      }
+    });
+    return;
+  }
+
+  // HTML preview
+  if (parsedUrl.pathname === '/preview') {
+    const filePath = decodeURIComponent(parsedUrl.query?.split('file=')[1] || '');
+    const absPath = path.resolve(process.cwd(), filePath);
+    if (fs.existsSync(absPath)) {
+      const content = fs.readFileSync(absPath);
+      res.writeHead(200, { 'Content-Type': 'text/html', 'Access-Control-Allow-Origin': '*' });
+      res.end(content);
+    } else {
+      respond(res, 404, { error: 'Fichier non trouvé' });
+    }
+    return;
+  }
+
+  respond(res, 404, { error: 'Route inconnue' });
+});
+
+server.listen(PORT, () => {
+  console.log('');
+  console.log('╔══════════════════════════════════════╗');
+  console.log('║  VOANH AI — Serveur local actif       ║');
+  console.log(\`║  http://localhost:\${PORT}               ║\`);
+  console.log('║  Prêt pour créer fichiers & commandes ║');
+  console.log('╚══════════════════════════════════════╝');
+  console.log('');
+});
+`;
+  const blob = new Blob([code], {type:'text/javascript'});
+  const url_= URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url_; a.download="server.js"; a.click();
+  URL.revokeObjectURL(url_);
+  toast("server.js téléchargé ! Lancez: node server.js","success");
+}
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+  await db.open();
+
+  // Theme
+  try{const t=await db.get('settings','theme');if(t){document.documentElement.dataset.theme=t.value;$("#theme-select").value=t.value;}}catch(e){}
+
+  // Models
+  const modelSel=$("#model-select");
+  MODELS.forEach(m=>{
+    const opt=document.createElement("option");
+    opt.value=m.id;opt.textContent=m.name;
+    opt.title=`${m.tokens.toLocaleString()} max tokens${m.vision?' • 👁 Vision':''}`;
+    modelSel.appendChild(opt);
+  });
+  try{const saved=await db.get('settings','model');if(saved){state.model=saved.value;modelSel.value=state.model;}else{modelSel.value=state.model;}}catch(e){modelSel.value=state.model;}
+
+  // API Key
+  const key=getCookie("mistral_api_key");
+  if(key&&isValidKey(key)){
+    state.apiKey=key;
+    setApiOnline(true);
+  }
+
+  // AI Config
+  try{const cfg=await db.get('settings','aiConfig');if(cfg){state.aiConfig=cfg.value;updateBrandName();}}catch(e){}
+
+  // Memories
+  try{state.memories=await db.getAll('memory')||[];}catch(e){}
+
+  // Agents
+  await loadAgents();
+
+  // Chat
+  try{
+    const saved=await db.get('settings','currentChatId');
+    if(saved?.value)await loadChat(saved.value);
+    else await newChat();
+  }catch(e){await newChat();}
+
+  renderArchives();
+  updateCtxMeter();
+  initFileUpload();
+
+  // Server check
+  await checkServer();
+  setInterval(checkServer, 15000);
+
+  // Wizard check
+  if(!state.apiKey){
+    setTimeout(()=>$("#wizard-overlay").classList.add("active"), 500);
+  }
+
+  bindEvents();
+  log("⬡ VOANH v4.0 initialisé — Routing intelligent actif","log-ok");
+});
+
+function setApiOnline(on) {
+  const el=$("#api-status"); if(!el)return;
+  if(on){el.innerHTML='<span class="status-dot"></span>ONLINE';el.className="status-pill active";}
+  else{el.innerHTML='<span class="status-dot"></span>OFFLINE';el.className="status-pill";}
+}
+function updateBrandName(){
+  const n=state.aiConfig?.name;
+  if(n){const el=document.getElementById('brand-name');if(el)el.textContent=n;}
+}
+
+/* ════════════════════════════════════════
+   EVENTS
+════════════════════════════════════════ */
+function bindEvents() {
+  // Send
+  $("#send-btn").onclick=sendMessage;
+  $("#user-input").oninput=autoResize;
+  $("#user-input").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}};
+
+  // New / Clear
+  $("#btn-new").onclick=newChat;
+  $("#btn-clear").onclick=async()=>{state.messages=(state.messages||[]).filter(m=>m.role==="system");renderMessages();await saveChat();toast("Effacée","success");};
+  $("#btn-new-arch").onclick=()=>{newChat();};
+
+  // Model
+  $("#model-select").onchange=e=>{state.model=e.target.value;db.put('settings',{id:'model',value:state.model}).catch(()=>{});};
+
+  // Agent select
+  $("#agent-select").onchange=async e=>{
+    state.agent=e.target.value?await db.get('agents',e.target.value).catch(()=>null):null;
+    if(state.agent)log(`→ Agent manuel: ${state.agent.name}`,"log-route");
+    else log("→ Mode AUTO-ROUTING activé","log-route");
+  };
+
+  // Theme
+  $("#theme-select").onchange=e=>{document.documentElement.dataset.theme=e.target.value;db.put('settings',{id:'theme',value:e.target.value}).catch(()=>{});};
+
+  // Panels
+  $("#btn-right-panel").onclick=()=>$("#right-panel").classList.toggle("collapsed");
+  $("#log-toggle").onclick=()=>{const p=$("#log-panel");p.classList.toggle("collapsed");$("#log-toggle").textContent=p.classList.contains("collapsed")?"▶":"◀";};
+  $("#log-clear").onclick=()=>{const l=$("#log-list");if(l)l.innerHTML='';};
+
+  // Log filter
+  document.querySelectorAll('.log-filter-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('.log-filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      state.logFilter=btn.dataset.filter;
+      document.querySelectorAll('.log-entry').forEach(entry=>{
+        entry.style.display=(state.logFilter==="all"||entry.classList.contains(state.logFilter))?'':'none';
+      });
+    };
+  });
+
+  // Archives search
+  $("#arch-search").oninput=e=>{archSearch=e.target.value;renderArchives();};
+
+  // API Modal
+  $("#btn-api").onclick=()=>openModal("modal-api");
+  $("#close-api").onclick=()=>closeModal("modal-api");
+  $("#modal-api").onclick=e=>{if(e.target===$("#modal-api"))closeModal("modal-api");};
+  $("#save-api").onclick=()=>{
+    const k=$("#api-key-input").value.trim();
+    if(!isValidKey(k)){toast("Clé invalide — min. 20 chars","error");return;}
+    setCookie("mistral_api_key",k);state.apiKey=k;
+    setApiOnline(true);closeModal("modal-api");
+    toast("Clé API enregistrée (365 jours)","success");
+    log("✓ Clé API configurée","log-ok");
+    if(!state.aiConfig)setTimeout(()=>showWizStep(2),400);
+  };
+  $("#del-api").onclick=()=>{delCookie("mistral_api_key");state.apiKey=null;setApiOnline(false);toast("Clé supprimée","success");};
+  $("#dl-server").onclick=downloadServerJs;
+
+  // Agents Modal
+  $("#btn-agents").onclick=async()=>{await loadAgents();openModal("modal-agents");};
+  $("#close-agents").onclick=()=>closeModal("modal-agents");
+  $("#close-agents-2").onclick=()=>closeModal("modal-agents");
+  $("#modal-agents").onclick=e=>{if(e.target===$("#modal-agents"))closeModal("modal-agents");};
+  $("#new-agent-temp").oninput=e=>{$("#new-agent-temp-val").textContent=parseFloat(e.target.value).toFixed(1);};
+  $("#save-agent").onclick=async()=>{
+    const name=$("#new-agent-name").value.trim();
+    const desc=$("#new-agent-desc").value.trim();
+    if(!name||!desc){toast("Nom et rôle obligatoires","error");return;}
+    const agent={
+      id:uuid(),name,desc,
+      instructions:$("#new-agent-instr").value.trim(),
+      style:$("#new-agent-style").value,
+      temperature:parseFloat($("#new-agent-temp").value)||0.7,
+      maxTokens:4096,taskTypes:[],
+      created:now()
+    };
+    await db.put('agents',agent);
+    await loadAgents();
+    closeModal("modal-agents");
+    toast(`Agent "${name}" créé`,"success");
+    log(`+ Agent créé: ${name} (T:${agent.temperature})`,"log-ok");
+    ["new-agent-name","new-agent-desc","new-agent-instr"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});
+  };
+
+  // Voice
+  const voiceBtn=$("#voice-btn");
+  if(voiceBtn&&('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const rec=new SR();rec.lang='fr-FR';rec.continuous=false;rec.interimResults=false;
+    let isRec=false;
+    voiceBtn.onclick=()=>{if(isRec){rec.stop();return;}rec.start();isRec=true;voiceBtn.classList.add("recording");};
+    rec.onresult=e=>{const t=Array.from(e.results).map(r=>r[0].transcript).join('');const inp=$("#user-input");inp.value+=(inp.value?' ':'')+t;autoResize();};
+    rec.onend=()=>{isRec=false;voiceBtn.classList.remove("recording");};
+  } else if(voiceBtn){voiceBtn.style.opacity='0.3';voiceBtn.title='Dictée vocale non supportée';}
+
+  // Scroll to bottom
+  const chatC=$("#chat-container"),scrollBtn=$("#scroll-bottom");
+  if(chatC&&scrollBtn){
+    chatC.addEventListener('scroll',()=>{const d=chatC.scrollHeight-chatC.scrollTop-chatC.clientHeight;scrollBtn.style.display=d>150?'flex':'none';});
+    scrollBtn.onclick=()=>chatC.scrollTop=999999;
+  }
+
+  // Burger
+  const burger=$("#burger-btn"),mobMenu=$("#mobile-menu");
+  if(burger&&mobMenu){
+    burger.onclick=e=>{e.stopPropagation();mobMenu.classList.toggle("open");};
+    document.addEventListener('click',e=>{if(!mobMenu.contains(e.target)&&e.target!==burger)mobMenu.classList.remove("open");});
+    // Sync mobile selects
+    const mobModel=$("#model-mob"),mobAgent=$("#agent-mob"),mobTheme=$("#theme-mob");
+    MODELS.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent=m.name;mobModel?.appendChild(o);});
+    if(mobModel){mobModel.value=state.model;mobModel.onchange=e=>{state.model=e.target.value;$("#model-select").value=e.target.value;};}
+    if(mobTheme){mobTheme.onchange=e=>{document.documentElement.dataset.theme=e.target.value;$("#theme-select").value=e.target.value;};}
+    if($("#btn-api-mob"))$("#btn-api-mob").onclick=()=>{mobMenu.classList.remove("open");openModal("modal-api");};
+    if($("#btn-agents-mob"))$("#btn-agents-mob").onclick=async()=>{mobMenu.classList.remove("open");await loadAgents();openModal("modal-agents");};
+    if($("#btn-clear-mob"))$("#btn-clear-mob").onclick=()=>{mobMenu.classList.remove("open");$("#btn-clear").click();};
+  }
+
+  // Wizard
+  bindWizardEvents();
+}
+
+function showWizStep(n){
+  document.querySelectorAll('.wiz-step').forEach(s=>s.classList.remove('active'));
+  const s=document.getElementById('wiz-'+n);if(s)s.classList.add('active');
+}
+
+function bindWizardEvents() {
+  // Step 1
+  $("#wiz-1-next").onclick=()=>{
+    const k=$("#wiz-key").value.trim();
+    if(!isValidKey(k)){toast("Clé invalide","error");return;}
+    setCookie("mistral_api_key",k);state.apiKey=k;setApiOnline(true);
+    showWizStep(2);
+  };
+  // Step 2
+  $("#wiz-2-back").onclick=()=>showWizStep(1);
+  $("#wiz-2-next").onclick=async()=>{
+    const name=$("#wiz-name").value.trim(),goal=$("#wiz-goal").value.trim();
+    if(!name||!goal){toast("Nom et objectif requis","error");return;}
+    state.aiConfig={name,goal};
+    await db.put('settings',{id:'aiConfig',value:state.aiConfig});
+    updateBrandName();
+    showWizStep(3);
+    runWizardGeneration(name,goal);
+  };
+  // Step 3
+  $("#wiz-finish").onclick=()=>{$("#wizard-overlay").classList.remove("active");toast(`Bienvenue sur ${state.aiConfig?.name||'VOANH'} !`,"success");};
+  $("#wiz-retry").onclick=()=>{
+    const n=state.aiConfig?.name||'VOANH',g=state.aiConfig?.goal||'';
+    document.getElementById('wiz-gen-error').style.display='none';
+    document.getElementById('wiz-loader').style.display='block';
+    runWizardGeneration(n,g);
+  };
+  $("#wiz-skip").onclick=()=>{$("#wizard-overlay").classList.remove("active");toast("Configuré sans génération d'agents","info");};
+}
+
+async function runWizardGeneration(name, goal) {
+  const loader=document.getElementById('wiz-loader');
+  const preview=document.getElementById('wiz-agents-preview');
+  const errDiv=document.getElementById('wiz-gen-error');
+  const grid=document.getElementById('wiz-agents-grid');
+  const detail=document.getElementById('wiz-gen-detail');
+
+  loader.style.display='block';preview.style.display='none';errDiv.style.display='none';
+
+  const steps=["Analyse du contexte…","Identification des domaines…","Génération des spécialités…","Calibration des températures…","Finalisation des différences…"];
+  let si=0;
+  const interval=setInterval(()=>{if(si<steps.length)detail.textContent=steps[si++];},1200);
+
+  try{
+    const agents=await generateAgents(state.apiKey,name,goal);
+    clearInterval(interval);
+    for(const agData of agents){
+      await db.put('agents',{id:uuid(),...agData,maxTokens:4096,created:now()});
+    }
+    await loadAgents();
+    loader.style.display='none';
+    grid.innerHTML=agents.map(a=>`<div class="agent-gen-card"><div class="agent-gen-card-name">◈ ${escHtml(a.name)} <span style="color:var(--text-dim);font-size:9px">T:${a.temperature?.toFixed(1)||'0.7'}</span></div><div class="agent-gen-card-desc">${escHtml((a.desc||'').slice(0,80))}</div></div>`).join('');
+    document.getElementById('wiz-3-title').textContent=`✓ ${agents.length} Agents générés !`;
+    document.getElementById('wiz-3-sub').textContent="Chaque agent a un comportement unique. L'auto-routing les sélectionne automatiquement.";
+    preview.style.display='block';
+    log(`✓ ${agents.length} agents générés avec profils différenciés`,"log-ok");
+  }catch(err){
+    clearInterval(interval);
+    loader.style.display='none';
+    document.getElementById('wiz-err-msg').textContent=err.message;
+    errDiv.style.display='block';
+    log(`✕ Erreur génération agents: ${err.message}`,"log-err");
+  }
+}
+</script>
+</body>
+</html>
